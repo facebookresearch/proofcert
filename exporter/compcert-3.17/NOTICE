@@ -1,0 +1,20 @@
+The files of this directory, except this NOTICE, are files of CompCert 3.17, verbatim.
+
+They are taken unmodified from the CompCert 3.17 source archive (the archive vendored in the development repository,
+sha256 6e47c095b07b7a5b56e8008d067297b2b6f869224b01a877c03daeb5050cfc43), at the same paths. LICENSE is CompCert's LICENSE file. The 85 other files are
+all on the list of files that this LICENSE declares dual-licensed under the INRIA Non-Commercial License Agreement
+and under the GNU Lesser General Public License, version 2.1 or (at your option) any later version. They are
+distributed here under the second licence, the LGPL option ("The choice between the two licenses for the files listed
+above is left to the user"): ../COPYING.LGPL-2.1. They can therefore be used in commercial and non-commercial
+contexts, subject to the terms of the LGPL. Each file keeps its own CompCert notice. No file under the INRIA
+Non-Commercial License Agreement only is here, and no Flocq or MenhirLib file: the exporter build takes those from
+the opam packages coq-flocq and coq-menhirlib (LGPL-3.0-or-later; ../README.md).
+
+Our modifications of CompCert files are not here: the two modified files, cfrontend/C2C.ml and cfrontend/CPragmas.ml,
+are in ../compcert-port/tools/lgpl-exporter/ with their CompCert notice and a dated modification notice, and
+../compcert-port/tools/lgpl-exporter/{C2C,CPragmas}.patch record the differences from the originals of this directory
+(checked by ../build.sh).
+
+../COMPCERT-3.17.sha256 lists the sha256 of every file of this directory except this NOTICE; ../build.sh refuses any
+missing, extra or different file, any symbolic link, any file that is not on the LGPL-dual list of LICENSE, and any file that the build
+does not use.

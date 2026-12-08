@@ -1,0 +1,24 @@
+Licence-clean release package of the proofcert verifier core (README.md).
+
+Which licence covers which file (MANIFEST.tsv, column `licence`, per file):
+
+- compcert-port/: the GNU Lesser General Public License, version 2.1 or (at your option) any later version
+  (compcert-port/COPYING.LGPL-2.1, compcert-port/NOTICE): translations of LGPL-dual files of CompCert 3.17,
+  modules written for the port, and the default Rust C -> s-expression exporter (`compcert-port/tools/csyntax2sexp-rs/`).
+- exporter/: the optional OCaml/Coq exporter csyntax2sexp-lgpl (exporter/README.md): Apache-2.0 for our own files,
+  LGPL-2.1-or-later (exporter/COPYING.LGPL-2.1) for the files derived from CompCert 3.17 files (each file says which in
+  its header), and exporter/compcert-3.17/: CompCert 3.17's own LGPL-dual files that the exporter build needs,
+  verbatim, under the LGPL-2.1-or-later option of their dual licence (exporter/compcert-3.17/NOTICE, with CompCert's
+  LICENSE). No file under the INRIA Non-Commercial License Agreement only, and no Coq, Flocq or MenhirLib file, is
+  shipped: exporter/build.sh takes Flocq and MenhirLib from the opam packages coq-flocq and coq-menhirlib
+  (LGPL-3.0-or-later), and Coq's standard library from the user's Coq.
+- Everything else: the Apache License, Version 2.0 (LICENSE), except the third-party material below.
+
+Copyright (c) 2026 Meta Platforms, Inc. and affiliates, for our own files (each file's header gives its years).
+
+Third-party material:
+
+- `tools/replay_module.lean` is derived from `src/lean/LeanChecker.lean` of Lean 4 (Copyright (c) 2023 Kim
+  Morrison; Apache License, Version 2.0: `THIRD_PARTY/lean4/LICENSE`); it carries a modification notice.
+- The package needs Lean 4 (the toolchain of `lean-toolchain`, Apache License, Version 2.0) to be built; it does
+  not contain it.

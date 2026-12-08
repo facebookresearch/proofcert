@@ -1,0 +1,42 @@
+# Minimal verifier core roots for external cert-lane projects (antony cert lane).
+#
+# The import closure of these 22 roots gives the licence-clean CompCert Csem port,
+# the trusted vocabulary (CsemTCB*, LibcSpec*), the weakest-precondition calculus
+# (CsemDirect.WP, EntryInv, AnyClient), and the provenance/non-vacuity/any-client
+# checks (ProvenanceCheck, AnyClientCheck, PreReachedCheck, PreCoversCheck) — without
+# the 14 proved showcase libraries.
+#
+# Verified with:
+#   python3 -I tools/release/check_release.py --roots-file tools/release/cert_lane_roots.txt
+#   bash tools/release/export.sh tools/release/cert_lane_roots.txt <OUT_DIR> --port-original-licence lgpl-2.1+
+
+## C -> Lean extraction support (imported by tests/csyntax2lean.lean)
+CompCert.Driver.Load
+
+## Trusted Csem vocabulary and external specs
+SafeCompCert.CsemTCB
+SafeCompCert.CsemTCBMem
+SafeCompCert.CsemTCBAnyWF
+SafeCompCert.CsemTCBLibState
+SafeCompCert.CsemTCBNonVacuity
+SafeCompCert.CsemTCBPreCover
+SafeCompCert.CsemTCBReturns
+SafeCompCert.CallRun
+SafeCompCert.NameIdent
+SafeCompCert.NameIdentFacts
+SafeCompCert.LibcSpec
+SafeCompCert.LibcSpecMay
+SafeCompCert.VerifierWF
+SafeCompCert.ListSegments
+
+## Weakest-precondition calculus and any-client framing
+SafeCompCert.CsemDirect.WP
+SafeCompCert.CsemDirect.EntryInv
+SafeCompCert.CsemDirect.AnyClient
+
+## Program helpers and provenance/non-vacuity gates
+SafeCompCert.Testing.ResOK
+SafeCompCert.Testing.ProvenanceCheck
+SafeCompCert.Testing.AnyClientCheck
+SafeCompCert.Testing.PreReachedCheck
+SafeCompCert.Testing.PreCoversCheck

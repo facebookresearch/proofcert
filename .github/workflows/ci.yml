@@ -1,0 +1,103 @@
+# CI for proofcert verifier core.
+#   verifier:       runs in the exported OSS repository (builds Release, replays every module,
+#                   checks no-sorry and MANIFEST sha256, builds the Rust C exporter).
+#   ocaml-exporter: runs in the exported OSS repository (builds the optional OCaml/Coq exporter
+#                   and runs the differential check against the Rust exporter on shipped examples).
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+
+  verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cache .lake
+        uses: actions/cache@v4
+        with:
+          path: |
+            compcert-port/.lake
+            verifier/.lake
+          key: lake-${{ runner.os }}-${{ hashFiles('verifier/lean-toolchain', 'verifier/lakefile.toml', 'compcert-port/lakefile.toml') }}-${{ hashFiles('**/*.lean') }}
+          restore-keys: lake-${{ runner.os }}-${{ hashFiles('verifier/lean-toolchain', 'verifier/lakefile.toml', 'compcert-port/lakefile.toml') }}-
+      - name: Verify MANIFEST.tsv sha256
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, sys
+          bad = 0
+          with open("MANIFEST.tsv", encoding="utf-8") as f:
+              header = f.readline().rstrip("\n").split("\t")
+              assert header[:5] == ["kind", "path", "module", "licence", "sha256"]
+              for line in f:
+                  cols = line.rstrip("\n").split("\t")
+                  rp, want = cols[1], cols[4]
+                  if not os.path.isfile(rp):
+                      print(f"MISSING: {rp}", file=sys.stderr)
+                      bad += 1
+                      continue
+                  got = hashlib.sha256(open(rp, "rb").read()).hexdigest()
+                  if got != want:
+                      print(f"SHA256 MISMATCH: {rp}", file=sys.stderr)
+                      bad += 1
+          if bad:
+              sys.exit(f"{bad} MANIFEST.tsv check(s) failed")
+          print("MANIFEST.tsv OK")
+          PY
+      - name: Check no sorry/admit
+        run: |
+          mapfile -t lean_files < <(find compcert-port verifier -name '*.lean' -not -path '*/.lake/*' | sort)
+          python3 -I verifier/tests/licence/check_nosorry.py "${lean_files[@]}"
+      - name: Build Lean verifier core
+        run: cd verifier && LEAN_NUM_THREADS=4 lake build
+      - name: Kernel replay
+        run: tools/replay.sh -j 4
+      - name: Build Rust C exporter
+        run: cargo build --release --locked --manifest-path compcert-port/tools/csyntax2sexp-rs/Cargo.toml
+
+  ocaml-exporter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install opam and build dependencies
+        run: sudo apt-get update && sudo apt-get install -y opam m4 patch libgmp-dev pkg-config
+      - name: Cache opam switch for OCaml/Coq exporter
+        uses: actions/cache@v4
+        with:
+          path: ~/.opam
+          key: opam-exporter-${{ runner.os }}-ocaml4.14.0-coq8.20.1-menhir20240715-flocq4.2.1-menhirlib20240715
+      - name: Prepare opam switch (OCaml 4.14.0, Coq 8.20.1, menhir 20240715)
+        run: |
+          if [ ! -d "$HOME/.opam/exporter" ]; then
+            opam init --bare --disable-sandboxing -y
+            opam switch create exporter 4.14.0 -y
+            opam repo add --switch=exporter coq-released https://coq.inria.fr/opam/released
+            opam install --switch=exporter -y -j 4 coq.8.20.1 menhir.20240715 coq-flocq.4.2.1 coq-menhirlib.20240715
+          fi
+      - name: Build Rust C exporter
+        run: cargo build --release --locked --manifest-path compcert-port/tools/csyntax2sexp-rs/Cargo.toml
+      - name: Build OCaml/Coq C exporter
+        run: |
+          eval "$(opam env --switch=exporter)"
+          (cd exporter && ./build.sh --opam-switch "$OPAM_SWITCH_PREFIX" --jobs 4)
+      - name: Differential check (Rust vs OCaml/Coq exporter on shipped examples)
+        run: |
+          examples=(
+            verifier/tests/calldag/insertion_sort.c
+            verifier/tests/calldag/popcount.c
+            verifier/tests/calldag/selection_sort.c
+          )
+          verifier/tools/check-exporters.sh "${examples[@]}"
+          verifier/tools/check-exporters.sh --name-ids "${examples[@]}"

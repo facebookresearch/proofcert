@@ -1,0 +1,2 @@
+# One fully-qualified Lean theorem name per line to axiom-check in check.sh
+# (e.g. @@PROJECT@@.Spec.foo_safe). Lines starting with # are comments.
