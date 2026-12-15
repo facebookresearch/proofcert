@@ -8,7 +8,7 @@ read with `readModuleDataParts`) in the development repository (`verifier/tests/
 Modifications Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
 SPDX-License-Identifier: Apache-2.0
 Licensed under the Apache License, Version 2.0: THIRD_PARTY/lean4/LICENSE of this package. This comment was added by
-tools/release/export.sh on 2026-12-14.
+tools/release/export.sh.
 -/
 import Lean
 

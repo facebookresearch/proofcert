@@ -11,7 +11,7 @@ version 2.1 of the License, or (at your option) any later version (compcert-port
 It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
 warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the License for more details.
 Written from 2026-09-26 to 2026-11-11 (dates of the history of this file in the development repository).
-This comment was added by tools/release/export.sh on 2026-12-14.
+This comment was added by tools/release/export.sh.
 -/
 import CompCert.Cfrontend.CopInjectProof
 import Std.Tactic.BVDecide

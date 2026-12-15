@@ -29,7 +29,7 @@ from 2026-08-31 to 2026-10-23 (dates of the history of this file in the developm
 It is distributed solely under LGPL-2.1-or-later; the INRIA Non-Commercial License Agreement named in the
 original notice does not apply. LGPL-2.1-or-later: the GNU Lesser General Public License, version 2.1 or (at
 your option) any later version, compcert-port/COPYING.LGPL-2.1 of this package (NOTICE).
-This comment was added by tools/release/export.sh on 2026-12-14.
+This comment was added by tools/release/export.sh.
 -/
 /-!
 Architecture parameters used by the common executable semantics.
