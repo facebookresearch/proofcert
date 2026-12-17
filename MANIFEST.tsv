@@ -216,7 +216,7 @@ module	verifier/SafeCompCert/Safety.lean	SafeCompCert.Safety	Apache-2.0	a4ca0be1
 module	verifier/SafeCompCert/Testing/AnyClientCheck.lean	SafeCompCert.Testing.AnyClientCheck	Apache-2.0	e40b45d8d04abfb89475e0261233e63a9e40ca46a47048a23c192d4f80357633	verifier/SafeCompCert/Testing/AnyClientCheck.lean	a2ad4567fdfd9b6cc872e1b401bfb65df085a7c41d886e10e23f214fa1ef5b47	licence-header
 module	verifier/SafeCompCert/Testing/AxiomCheck.lean	SafeCompCert.Testing.AxiomCheck	Apache-2.0	2ea7ecf035580341c41793c97bee2f4fa97414ce0ec9bbb908fbc08d5639d2bf	verifier/SafeCompCert/Testing/AxiomCheck.lean	dccec71099725bfdef23b22a2fb1346574c8d6b6557781a07845ae1b7cee53a4	licence-header
 module	verifier/SafeCompCert/Testing/E2EVecSrc.lean	SafeCompCert.Testing.E2EVecSrc	Apache-2.0	a079b6689b8b11ed481bcd330577ae37d1aa3c81f13880e474b05f5f30bdd3cd	verifier/SafeCompCert/Testing/E2EVecSrc.lean	7913fec234ed121353b3adc3c8afc0e0080e9e38758621c32c2290df2fe8dfbb	header-rewrite+licence-header
-module	verifier/SafeCompCert/Testing/EnvModules.lean	SafeCompCert.Testing.EnvModules	Apache-2.0	a971d36d578c4b1caf0a61967000383acb15bb85d43821760804fd54a8a8acb3	verifier/SafeCompCert/Testing/EnvModules.lean	62e6699af32424e1f41da671401d3270e2f8edd52243fbbb444f8015bf97a5a8	licence-header
+module	verifier/SafeCompCert/Testing/EnvModules.lean	SafeCompCert.Testing.EnvModules	Apache-2.0	9b32cbef09372ebd6decf7ef48bbfe6728c493d2e0dbb807820f1e5b4fda8070	verifier/SafeCompCert/Testing/EnvModules.lean	62e6699af32424e1f41da671401d3270e2f8edd52243fbbb444f8015bf97a5a8	licence-header
 module	verifier/SafeCompCert/Testing/MallocLegacy.lean	SafeCompCert.Testing.MallocLegacy	Apache-2.0	787ac378a40c27b24c5680471d47424387a8c0760ada83bbf9c39f5b7574b40f	verifier/SafeCompCert/Testing/MallocLegacy.lean	8fcb181bae80b392f0d837fe13b66e5ff2b8effecaf24919ac03e85fba5b6d5e	licence-header
 module	verifier/SafeCompCert/Testing/NameIdentCheck.lean	SafeCompCert.Testing.NameIdentCheck	Apache-2.0	d5056748fb2eca8e7b88642db5dafdb5d4cdeb838a1d0ea1e33536d59f50f3a7	verifier/SafeCompCert/Testing/NameIdentCheck.lean	7d0429e9cb7bc426fb2b6e1ad008d2678121481686a917b24fc3245b40d3c882	licence-header
 module	verifier/SafeCompCert/Testing/PreCoversCheck.lean	SafeCompCert.Testing.PreCoversCheck	Apache-2.0	fff085c05880e85c77f3226a70a5a18e02778e59987fc9522ff9b9a45419f309	verifier/SafeCompCert/Testing/PreCoversCheck.lean	431124b9c065452d8c0c1a8dbc72bfb9151bf1fec6c7baee6742379d0f77b994	licence-header
@@ -236,14 +236,14 @@ module	verifier/SafeCompCert/WKTCheck.lean	SafeCompCert.WKTCheck	Apache-2.0	e840
 module	verifier/SafeCompCert/WfCsemStrategy.lean	SafeCompCert.WfCsemStrategy	Apache-2.0	787ddffc72500291c0c6f63a4e84fac1c31f5baa709045378b9e75fd51e9d89b	verifier/SafeCompCert/WfCsemStrategy.lean	d4637bf5dd7a6061fb84769a7cf34509219e18e6ad325e39ff5e4a5d594dd452	licence-header
 generated	LICENSE	-	licence text	6b5f8e695f6e831f0eb988c54aad1763c87151d9eb61e2967ef10f51a70b3c3a	verifier/tools/release/licences/Apache-2.0.txt		
 generated	NOTICE	-	Apache-2.0	e2ba1e84a0bb4db07dbd6c131b75c1be29eab0d275f5bbafe89951a82408c204	-		
-generated	README.md	-	Apache-2.0	261c60185ff87ae6281dab14ad0c81fa03db634e19b0d76398a30693ca74f0e9	-		
+generated	README.md	-	Apache-2.0	74348200a06197c3ef2a83403bfadedda1caad84e3836389dbbe4a5aa37bdcd5	-		
 generated	RELEASE_CHECK.txt	-	Apache-2.0	a40f0566dd75b62a67e50aa751e82341e73d8d321b77ac56bf4b3797b11772f7	-		
 generated	THIRD_PARTY/lean4/LICENSE	-	Apache-2.0 text	6b5f8e695f6e831f0eb988c54aad1763c87151d9eb61e2967ef10f51a70b3c3a	verifier/tools/release/licences/Apache-2.0.txt		
 generated	compcert-port/COPYING.LGPL-2.1	-	LGPL-2.1 text	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551	CompCert-3.17.tar:CompCert-3.17/LICENSE		
 generated	compcert-port/CompCert.lean	-	LGPL-2.1-or-later	6736857b57eb60d3ac5a2018358d5615a5de7f26b843af93e0f952358e6a21e7	-		
 generated	compcert-port/NOTICE	-	LGPL-2.1-or-later	b03443caf6665f7de32fcc52e94adc3ba740e3120f6ed72fafba7b3f1486c084	-		
 generated	compcert-port/lakefile.toml	-	LGPL-2.1-or-later	49865295593dd988e88998ffd020d621e822b5856ffe17cd3c1158cbc43f0be6	-		
-generated	compcert-port/lean-toolchain	-	-	c723a8ffe242b3561a25f64dd9b0c0d795eecce4679cf7020c1397e7e3e94ba5	-		
+generated	compcert-port/lean-toolchain	-	-	697e0c8f9b78fdc654c6ffbcacae506d526c228a744cb944329a8a785f3f4857	-		
 generated	exporter/COMPCERT-3.17.sha256	-	Apache-2.0	d708d84487683d78f012fd0257397f6ed2e58dcfaa48ccfee76f4c25369cc603	verifier/tools/release/exporter_compcert_files.txt		generated
 generated	exporter/COPYING.LGPL-2.1	-	LGPL-2.1 text	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551	CompCert-3.17.tar:CompCert-3.17/LICENSE		
 generated	exporter/README.md	-	Apache-2.0	6c078c55df6dc5f176671a4031b0da38c70ccd5d214721b02c11fb93295ffe85	-		
@@ -355,7 +355,7 @@ generated	tools/replay.sh	-	Apache-2.0	499bbd7ebdd0787ec0ddd15e7627b4461a7285625
 generated	tools/replay_module.lean	-	Apache-2.0 (derived from Lean 4)	11ca8c4dc09e4414ae7919bccd62dd3e73220ea6d129459c09be3bb8120d35bf	verifier/tests/replay_module.lean	7ceae3a866acbcdb7748cd873260750fb4cdcae8f502be7cb45badffa609582a	apache-notice
 generated	verifier/Release.lean	-	Apache-2.0	09b56b9cc226b00aede8f13d0cb64599b1cf80db0934d6485fa146172c0a9c5d	-		
 generated	verifier/lakefile.toml	-	Apache-2.0	0a43f6e157d591028582b084105a434927ff0f8bc692b7670c1cd96ae491c752	-		
-generated	verifier/lean-toolchain	-	-	c723a8ffe242b3561a25f64dd9b0c0d795eecce4679cf7020c1397e7e3e94ba5	-		
+generated	verifier/lean-toolchain	-	-	697e0c8f9b78fdc654c6ffbcacae506d526c228a744cb944329a8a785f3f4857	-		
 ci	.github/workflows/ci.yml	-	Apache-2.0	13782b0b7715ea05d574123a93b26e82693943962a30c91dd4c2b488ad28d7ba	.github/workflows/ci.yml	44a2c45dcd21f4865258cfbacdb93fa863ec648a6e78b20722c05f6db27c5824	bundle-drop
 doc	CODE_OF_CONDUCT.md	-	Apache-2.0	b161b3e2ec4712ebf69efc38ef796d2c701a323aac51cf11759d38e9c56c39bd	CODE_OF_CONDUCT.md		
 doc	CONTRIBUTING.md	-	Apache-2.0	af5a538b4bc57a76d45412b5765c18f3da5019835b058c7afb913b6b75989153	CONTRIBUTING.md		

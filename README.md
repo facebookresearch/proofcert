@@ -12,7 +12,7 @@ port of CompCert 3.17).
 
 ## Quick start
 
-Requires Lean 4 (`leanprover/lean4:v4.35.0`, Lean core only — no external Lean dependencies).
+Requires Lean 4 (`leanprover/lean4:v4.37.0`, Lean core only — no external Lean dependencies).
 
 ```sh
 cd verifier && LEAN_NUM_THREADS=4 lake build
