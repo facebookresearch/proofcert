@@ -261,6 +261,14 @@ defined whether the old object is freed; C23: undefined).  So
   `tinfl_decompress` are elaborated with `-funstructured-switch` (also enabled by `-fall`), which rewrites the
   Duff's-device coroutine `switch` into a `switch` of `goto`s before the Csyntax program is produced. The theorems are
   about that program; the rewrite is unverified, like the rest of the elaboration.
+- GCC's `vector_size` and `mode` attributes replace a type and have no `Csyntax` counterpart. CompCert 3.17's front
+  end drops them, so the OCaml/Coq exporter exports the scalar base type (`unsigned int
+  __attribute__((vector_size(16)))` becomes one `unsigned int`). The Rust exporter (the default) rejects them; fixing
+  the OCaml/Coq exporter needs a patched `cparser/Elab.ml` and is not done.
+- CompCert 3.17's `cparser/Ceval.ml` casts both operands of `&&` and `||` to `int` before testing truthiness (fixed
+  upstream in `AbsInt/CompCert#625`), so the OCaml/Coq exporter folds integer constant expressions like
+  `(1ULL << 32) && 1` and `0 || (1ULL << 32)` to `0`. The Rust exporter (the default) tests the uncast operands and
+  folds them to `1`; fixing the OCaml/Coq exporter needs a patched `cparser/Ceval.ml` and is not done.
 
 
 ### <a id="t4"></a>T4. Not trusted (kernel-checked)

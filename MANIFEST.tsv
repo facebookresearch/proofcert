@@ -237,7 +237,7 @@ module	verifier/SafeCompCert/WfCsemStrategy.lean	SafeCompCert.WfCsemStrategy	Apa
 generated	LICENSE	-	licence text	6b5f8e695f6e831f0eb988c54aad1763c87151d9eb61e2967ef10f51a70b3c3a	verifier/tools/release/licences/Apache-2.0.txt		
 generated	NOTICE	-	Apache-2.0	e2ba1e84a0bb4db07dbd6c131b75c1be29eab0d275f5bbafe89951a82408c204	-		
 generated	README.md	-	Apache-2.0	261c60185ff87ae6281dab14ad0c81fa03db634e19b0d76398a30693ca74f0e9	-		
-generated	RELEASE_CHECK.txt	-	Apache-2.0	a40f0566dd75b62a67e50aa751e82341e73d8d321b77ac56bf4b3797b11772f7	-		
+generated	RELEASE_CHECK.txt	-	Apache-2.0	c8faa3d7e21af5f16eb5e09ed9c940876b60da6d261b624a41f4a7ac2291a8d2	-		
 generated	THIRD_PARTY/lean4/LICENSE	-	Apache-2.0 text	6b5f8e695f6e831f0eb988c54aad1763c87151d9eb61e2967ef10f51a70b3c3a	verifier/tools/release/licences/Apache-2.0.txt		
 generated	compcert-port/COPYING.LGPL-2.1	-	LGPL-2.1 text	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551	CompCert-3.17.tar:CompCert-3.17/LICENSE		
 generated	compcert-port/CompCert.lean	-	LGPL-2.1-or-later	6736857b57eb60d3ac5a2018358d5615a5de7f26b843af93e0f952358e6a21e7	-		
@@ -363,15 +363,15 @@ tool	compcert-port/tools/csyntax2sexp-rs/Cargo.lock	-	LGPL-2.1-or-later	af40d0fa
 tool	compcert-port/tools/csyntax2sexp-rs/Cargo.toml	-	LGPL-2.1-or-later	29c459cb3a9949743f180228fbb2b0bc8bf4381b56f4b9335f9158b8c625eb9b	compcert-port/tools/csyntax2sexp-rs/Cargo.toml		
 tool	compcert-port/tools/csyntax2sexp-rs/src/ast.rs	-	LGPL-2.1-or-later	2850f356f127a3c837bcad46998723b84645a171d0f402dd8deba5f60062ffe3	compcert-port/tools/csyntax2sexp-rs/src/ast.rs		
 tool	compcert-port/tools/csyntax2sexp-rs/src/big.rs	-	LGPL-2.1-or-later	55a37e015bc0897466e3fc41b77a3a2fc867fbba3fff7a421d4def1f84411b7e	compcert-port/tools/csyntax2sexp-rs/src/big.rs		
-tool	compcert-port/tools/csyntax2sexp-rs/src/ceval.rs	-	LGPL-2.1-or-later	e5ed4ce1f970bedca23f80cb1f589e5035abab6d34eaac108971b253e2d7b328	compcert-port/tools/csyntax2sexp-rs/src/ceval.rs		
+tool	compcert-port/tools/csyntax2sexp-rs/src/ceval.rs	-	LGPL-2.1-or-later	84866133b979e4afeec512382eae3ecef28163da5b42d2940aff473243bd3ae6	compcert-port/tools/csyntax2sexp-rs/src/ceval.rs		
 tool	compcert-port/tools/csyntax2sexp-rs/src/init.rs	-	LGPL-2.1-or-later	6b123c7134d9fcf63681f6d5d26dfaabc5894e855e49d53cc2e8b75f43d87480	compcert-port/tools/csyntax2sexp-rs/src/init.rs		
 tool	compcert-port/tools/csyntax2sexp-rs/src/lexer.rs	-	LGPL-2.1-or-later	9e709f0777299008d9cb91525c55fc6c423e2433764436c4b1c8ed49a21f409b	compcert-port/tools/csyntax2sexp-rs/src/lexer.rs		
 tool	compcert-port/tools/csyntax2sexp-rs/src/main.rs	-	LGPL-2.1-or-later	2a2f3040634db86e5b56de2d73f5ab25a3090ba465b0d1e6136a3654368621ed	compcert-port/tools/csyntax2sexp-rs/src/main.rs		
-tool	compcert-port/tools/csyntax2sexp-rs/src/parser.rs	-	LGPL-2.1-or-later	38c5dc2a18f0c11986dea49c8c45bf78682c2bd56315495c4fafb3d628a6c49c	compcert-port/tools/csyntax2sexp-rs/src/parser.rs		
+tool	compcert-port/tools/csyntax2sexp-rs/src/parser.rs	-	LGPL-2.1-or-later	f71e41218dafd70c3c73e399a8f64d75efb6aa649cec3ee50b0a95e8a837926a	compcert-port/tools/csyntax2sexp-rs/src/parser.rs		
 doc	verifier/docs/PROVE_A_FUNCTION.md	-	Apache-2.0	446d5ac442ee98d03fdeb44663c82fb774a0ab6557adc199f9b10b1fbce0a8bd	verifier/docs/PROVE_A_FUNCTION.md	df65bc8bf866ab6d6b64835eda86ffa00436d616c97ffa6cccad8c7a073215a0	bundle-drop
 doc	verifier/docs/TOOLCHAIN.md	-	Apache-2.0	f9aa0784b81d97f5c81f867fee74bde025ad3672263694d5891413eababfb477	verifier/docs/TOOLCHAIN.md	c520ed4eb3828dc9c908429591a5c5b5279508a8e35c89a5da28711b934aae53	bundle-drop
 doc	verifier/docs/WF_USER_GUIDE.md	-	Apache-2.0	49f15bec655ad03fe089dbda8f32c97530c0c17b39c452684ff4c83afc81d5a7	verifier/docs/WF_USER_GUIDE.md	eafdb0e4fc0b5a68d5f244de8b0578f039322abcfe50ca13a2899a7793c56d83	bundle-drop
-doc	verifier/docs/toolchain/TRUSTED_BASE.md	-	Apache-2.0	8b0e8be99d2a40a294b17bd5a548df42742e21ca78c4de5ba85a6897c1b09097	verifier/docs/toolchain/TRUSTED_BASE.md	c53ae5710a7e1bb588eb106b18355bc28ee2d076ba59a65e15d3bac9a33bec44	bundle-drop
+doc	verifier/docs/toolchain/TRUSTED_BASE.md	-	Apache-2.0	81e603675cc9093207fd8def274d5549914dc17bd23a9f9302777f50894af72a	verifier/docs/toolchain/TRUSTED_BASE.md	09cbc995abb5348be0fd3f9d04e122499fba93a9a449815fb7f27055f49932a1	bundle-drop
 tool	verifier/templates/project/C_MODIFICATIONS.md	-	Apache-2.0	d4bf889d1f29d8cb84756ab15fc84e03bd51b12a687bd20ba8e5e4796cf00472	verifier/templates/project/C_MODIFICATIONS.md		
 tool	verifier/templates/project/check.sh	-	Apache-2.0	4b39138f65606eeb1073de88736bdc997b9879fe89823893597fbae85c5cd340	verifier/templates/project/check.sh	22d5f313c5336b643f50000ea7bbfef607b53ec2ed13ca7e072375af9e1001c0	licence-header
 tool	verifier/templates/project/gitignore	-	Apache-2.0	ea16a8895827ddc6ee9941eb0f3edb17541c9c61bdb0a52b5338c66edee5d4c5	verifier/templates/project/gitignore		
@@ -389,4 +389,4 @@ tool	verifier/tools/check-exporters.sh	-	Apache-2.0	d6ba2a3af086098c6bca09f0af74
 tool	verifier/tools/csem-extract.sh	-	Apache-2.0	d81c89e8f7b73b2b0c9d273bbac6af52b058a58364a562adaac98ed1fc2061a4	verifier/tools/csem-extract.sh	bbd9343fb5b3c3ada56f323fdf5b0207f8a0e85685125d08a778fd0ee49760b6	licence-header
 tool	verifier/tools/init-cert-project.sh	-	Apache-2.0	949ad350d4de4f7ab3d4ef577dcc3d0b9bd9d7d5261159fee6ff97cdad09d83b	verifier/tools/init-cert-project.sh	7bb55e79ac4a5725cc6fdbdb14e2e028eac3604b781ff659528dff8871fe530e	licence-header
 ci	.github/CODEOWNERS	-	Apache-2.0	a6ce6740b34607c7ae2d8414105aba6d5908fc75c49b7fda636e1b697309b1c3			generated
-meta	EXPORT_PINS.toml	-	Apache-2.0	c240ffa9ea53e7e76ed5c5fe1e6cef402f71aaea58f92349bdb560f4e4a3488b			generated
+meta	EXPORT_PINS.toml	-	Apache-2.0	a636dfd562c770ae77f80f3a87c4ecc9220e9760acea58e993da3ff490f4247a			generated

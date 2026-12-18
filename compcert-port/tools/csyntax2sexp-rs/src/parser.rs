@@ -487,6 +487,35 @@ pub fn is_keyword(s: &str) -> bool {
     KEYWORDS.contains(&s)
 }
 
+/// GCC attributes that replace the type they apply to, which `Csyntax`
+/// cannot represent: the reference drops them silently (Elab keeps them
+/// as `Attr_unknown`, `get_nontype_attrs` removes them from the type, and
+/// C2C's `convertAttr` keeps only `volatile` and the alignment), so the
+/// program would be exported with the scalar base type, with other sizes
+/// and arithmetic than GCC compiles.  Rejected here instead (README,
+/// "Known divergences"): the error message, or `None` for an attribute
+/// that is not one of them.
+///
+/// - `vector_size(N)`: a GCC vector type of `N` bytes of the base type;
+/// - `mode(M)`: the integer, floating or vector type of machine mode `M`
+///   (`QI`, `HI`, `SI`, `DI`, `TI`, `word`, `pointer`, `V4SI`, ...).  Every
+///   mode is rejected, also one that names the base type's own size
+///   (`int __attribute__((mode(SI)))`): which modes are no-ops depends on
+///   the base type, which is not known where attributes are parsed.
+fn unsupported_type_attr(name: &str) -> Option<String> {
+    match name {
+        "vector_size" | "__vector_size__" => Some(format!(
+            "vector types (attribute '{}') are not supported by this exporter",
+            name
+        )),
+        "mode" | "__mode__" => Some(format!(
+            "machine-mode types (attribute '{}') are not supported by this exporter",
+            name
+        )),
+        _ => None,
+    }
+}
+
 pub struct EnvMark {
     tags: usize,
     enums: HashSet<String>,
@@ -2446,6 +2475,9 @@ impl Parser {
                             && !matches!(w.as_str(), "const" | "__const" | "__const__" | "__packed__")
                         {
                             return Err(self.err(format!("syntax error before '{}'", w)));
+                        }
+                        if let Some(msg) = unsupported_type_attr(&w) {
+                            return Err(self.err(msg));
                         }
                         self.pos += 1;
                         let args = if self.eat_punct("(") {
@@ -5711,14 +5743,20 @@ impl Parser {
                 "paren" => self.elab_rvalue(e),
                 "+" => {
                     // no node in C2C; Elab requires an arithmetic operand
+                    // and gives `EUnop(Oplus, e)` the promoted type
+                    // (`unary_conversion`, Elab.ml 2150).
                     let a = self.elab_rvalue(e)?;
                     if self.elab_typing {
                         self.need_value(&a.ty(), "invalid argument type to unary '+'")?;
                     }
                     self.elab_operand_check(r, is_arith(&a.ty()), "invalid argument type to unary '+'")?;
+                    if self.elab_typing {
+                        let ty = promote(&a.ty());
+                        return Ok(Expr::Cast(Box::new(a), ty));
+                    }
                     // over a `,` expression: Elab's `EUnop(Oplus, ..)` node
                     // blocks `Cutil.ecomma`'s re-association (dropped later)
-                    Ok(if matches!(a, Expr::Comma(..)) && !self.elab_typing { Expr::Plus(Box::new(a)) } else { a })
+                    Ok(if matches!(a, Expr::Comma(..)) { Expr::Plus(Box::new(a)) } else { a })
                 }
                 "-" => {
                     let a = self.elab_rvalue(e)?;

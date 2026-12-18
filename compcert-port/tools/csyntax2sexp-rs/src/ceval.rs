@@ -299,8 +299,22 @@ impl Parser {
                 let op = op.as_str();
                 let decayed = |t: &Type| unary_conversion(t);
                 let ptrish = |t: &Type| matches!(decayed(t), Type::Ptr(..));
+                // `&&` and `||`: test the operands directly without
+                // casting them to `int` first (CompCert#625: casting a
+                // 64-bit operand such as `(1ULL << 32)` to `int`
+                // truncated it to 0 before `boolean_value`).
+                if matches!(op, "&&" | "||") {
+                    if !((is_arith_t(&t1) || ptrish(&t1)) && (is_arith_t(&t2) || ptrish(&t2))) {
+                        return Ok(None);
+                    }
+                    let b = if op == "&&" {
+                        boolean_value(v1) && boolean_value(v2)
+                    } else {
+                        boolean_value(v1) || boolean_value(v2)
+                    };
+                    return Ok(Some((CV::I(b as i64), t_int32())));
+                }
                 let (tyop, tyres) = match op {
-                    "&&" | "||" => (t_int32(), t_int32()),
                     "<<" | ">>" => {
                         let t = unary_conversion(&t1);
                         (t.clone(), t)
@@ -329,8 +343,6 @@ impl Parser {
                 let v1 = tryc!(Ok::<_, PErr>(ccast(&tyop, v1)));
                 let v2 = tryc!(Ok::<_, PErr>(ccast(&tyop, v2)));
                 let res = match (op, v1, v2) {
-                    ("&&", _, _) => CV::I((boolean_value(v1) && boolean_value(v2)) as i64),
-                    ("||", _, _) => CV::I((boolean_value(v1) || boolean_value(v2)) as i64),
                     ("==", ..) => tryc!(Ok::<_, PErr>(comparison(op, Some(false), &tyop, v1, v2))),
                     ("!=", ..) => tryc!(Ok::<_, PErr>(comparison(op, Some(true), &tyop, v1, v2))),
                     ("<" | ">" | "<=" | ">=", ..) => tryc!(Ok::<_, PErr>(comparison(op, None, &tyop, v1, v2))),
